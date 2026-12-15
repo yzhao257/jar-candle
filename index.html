@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jar Candle Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, nostalgic, calm; one job per screen.
+   IDEA: a printed workshop card: grid rules, big figures, one cut-paper collage per screen.
+   PICTURE: soft torn-paper collage per step (pebbles, jar line drawing, thermometer) in at most two palette colours plus orange.
+   COLOUR and TYPE: Heyday palette. Butter Bean ground, Grassy Green ink, Sungold Orange for temperatures; Fraunces (soft serif) titles and figures, Instrument Sans body, Plex Mono labels.
+   LAYOUT: one phone column: progress, collage, step text, sticky Back / Next. Host setup: form then output. */
+:root{color-scheme:light;
+--bg:#FEFDF0;--blush:#fffef8;--ink:#47510B;--soft:#767b45;--plum:#47510B;--flame:#FF5B03;--line:#ece8c8;--card:#fffffa;--ok:#47510B;--tint:#faf6dc;
+--pink:#FFB6A9;--lemon:#FFF24D;--linen:#A1AED1;--seed:#CAD23C}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3,.brand,.way b,.kicker b,.big,.rung>b,.timer .t{font-variation-settings:"SOFT" 100,"WONK" 0;font-variant-numeric:lining-nums;letter-spacing:-.01em}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:multiply;z-index:50;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .3 0 0 0 0 .05 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.06;text-wrap:balance;margin:0 0 10px}
+h1{font-size:clamp(28px,7.5vw,38px)}h2{font-size:21px;margin-top:22px}h3{font-size:17px;margin-top:16px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 120px}
+header{background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.top{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:600 15px Fraunces,Georgia,serif;color:var(--ink);flex:1}
+.brand small{display:block;font:500 12px "IBM Plex Mono",monospace;color:var(--soft)}
+.units{display:flex;gap:4px}
+.units button,.chip{font:600 13px "Instrument Sans",sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:6px 11px;min-height:36px;cursor:pointer}
+.units button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.secs{max-width:640px;margin:10px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.sec{font:500 11px/1.2 "IBM Plex Mono",monospace;color:var(--soft);text-align:left;background:none;border:0;padding:0 0 4px;cursor:pointer;min-height:32px}
+.sec i{display:block;height:3px;background:var(--line);margin-bottom:6px;overflow:hidden}
+.sec i b{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.sec.on{color:var(--ink)}.sec.on i b{background:var(--flame)}
+.pic{display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:16px 0 6px;min-height:230px}
+.pic svg{height:220px;width:auto;max-width:100%}
+.kicker{display:flex;align-items:baseline;gap:10px;border-top:1.5px solid var(--ink);padding-top:8px;margin:6px 0 6px;font:500 12px "IBM Plex Mono",monospace;color:var(--soft)}
+.kicker b{font:600 30px/1 Fraunces,Georgia,serif;color:var(--ink)}
+p{margin:0 0 12px}ul.plain,ol.plain{padding-left:22px;margin:0 0 12px}.plain li{margin-bottom:6px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.note.hot{border:1.5px solid var(--ink)}
+.note small,.res small{font:500 12px/1.4 "IBM Plex Mono",monospace;color:var(--soft)}
+.muted{color:var(--soft);font-size:14px}
+.tag{display:inline-block;font:600 11px "IBM Plex Mono",monospace;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px;white-space:nowrap;background:var(--pink);color:var(--ink)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink);flex:none}
+.check small{display:block;color:var(--soft);font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0 14px}
+.opt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;text-align:left;font:inherit;cursor:pointer;min-height:56px}
+.opt b{display:block}.opt span{font-size:13px;color:var(--soft)}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt:disabled{cursor:default;opacity:.5}.opt[aria-pressed=true]:disabled{opacity:1}
+.lock{background:var(--tint);border-radius:12px;padding:8px 12px;margin:8px 0 12px;font-size:14px}
+.ladder{display:grid;gap:0;margin:10px 0;border-top:1.5px solid var(--ink)}
+.rung{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:10px 2px}
+.rung>b{font:600 24px Fraunces,Georgia,serif;color:var(--flame);white-space:nowrap}
+.big{font:600 clamp(34px,11vw,60px)/1 Fraunces,Georgia,serif;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.note.hot .big{color:var(--flame)!important}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+label.f{display:block;font-size:14px;font-weight:600}
+label.f input,label.f select{display:block;width:100%;margin-top:4px;font:16px "Instrument Sans",sans-serif;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+label.f input:disabled{opacity:.7}
+input[type=range]{width:100%;accent-color:var(--flame);min-height:44px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.res div{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px}.res small{display:block}
+.res .big{font-size:clamp(22px,6.5vw,32px);font-stretch:115%}
+.sum{width:100%;border-collapse:collapse;margin:8px 0 12px;border-top:1.5px solid var(--ink)}.sum td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}.sum td:last-child{text-align:right;font-weight:600;padding-left:12px}
+.gate{display:flex;gap:10px;align-items:center;width:100%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:12px 16px;font:600 16px "Instrument Sans",sans-serif;cursor:pointer;margin:8px 0;min-height:52px;text-align:left}
+.gate[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--ink);border-radius:16px;padding:12px 14px;margin:10px 0}
+.timer .t{font:600 36px Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timer>div{flex:1}.timer small{font:500 12px "IBM Plex Mono",monospace;color:var(--soft)}
+.timer.done .t{color:var(--flame)}
+.btn{font:600 16px "Instrument Sans",sans-serif;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.skip{border:1.5px dashed var(--ink);border-radius:14px;padding:12px 14px;margin:10px 0}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;display:flex;align-items:center}
+a{color:var(--ink)}
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:60}
+nav.bar div{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+nav.bar .count{flex:1;text-align:center;font:500 12px "IBM Plex Mono",monospace;color:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.host .wrap,.host .top{max-width:1000px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:16px}
+.qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.qr img{width:180px;height:180px;background:#fff;padding:6px;border-radius:12px;image-rendering:pixelated}
+.link{font:12px/1.5 "IBM Plex Mono",monospace;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:70}
+.toast.on{opacity:1}
+.lead{font-size:18px;margin:8px auto 6px;max-width:30ch}
+.rd{display:inline-block;font:600 12px "IBM Plex Mono",monospace;background:var(--tint);border:1px dashed var(--ink);border-radius:99px;padding:3px 10px;margin:0 0 8px}
+main.preview .gate,main.preview .timer button,main.preview #pour,main.preview input{opacity:.45}
+.rd{font-size:13px;padding:5px 12px;border:1.5px solid var(--flame);color:var(--ink)}
+.rd .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--flame);margin-right:8px;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.2}}
+.rtbig{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin:6px auto 10px;padding:14px 22px;border:2px solid var(--flame);border-radius:20px;background:var(--card);animation:pulse 1.8s ease-in-out infinite}
+.rtbig b{font:600 20px Fraunces,Georgia,serif;color:var(--ink)}
+.rtbig .eye{color:var(--flame);width:56px;height:36px}.rtbig .eye svg{width:100%;height:100%;overflow:visible}
+.rtbig .pupil{animation:look 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,91,3,.35)}50%{transform:scale(1.04);box-shadow:0 0 0 12px rgba(255,91,3,0)}}
+@keyframes look{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(40,45,10,.35);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.modal>div{background:var(--bg);border:1.5px solid var(--ink);border-radius:20px;padding:18px;max-width:420px;width:100%;margin-bottom:calc(70px + env(safe-area-inset-bottom))}
+.modal h2{margin:0 0 6px}
+details.info summary{gap:10px}details.info summary em{margin-left:auto;font:500 11px "IBM Plex Mono",monospace;font-style:normal;color:var(--soft)}
+.ii{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);font:italic 600 13px/1 Fraunces,Georgia,serif}
+@media(prefers-reduced-motion:reduce){.rtbig,.rtbig .pupil,.rd .dot{animation:none}}
+.codein{flex:1;min-width:0;font:16px 'IBM Plex Mono',monospace;padding:10px 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);min-height:44px}
+.ways{display:grid;gap:10px;margin:14px 0}
+.way{display:block;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:16px 18px;cursor:pointer}
+.way b{display:block;font:600 20px/1.15 Fraunces,Georgia,serif;margin-bottom:4px}.way span{color:var(--soft);font-size:15px}
+.way:hover{background:var(--tint)}
+@media(max-width:800px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;gap:4px}.units{gap:10px}
+main.divs{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 110px);text-align:center}
+main.divs .pic{padding-top:0}main.divs .kicker{justify-content:center;border-top:0}
+.gate.mini{display:inline-flex;width:auto;gap:8px;border-width:1px;border-radius:99px;padding:4px 12px;font-size:14px;min-height:36px;margin:6px 0 2px}
+.pic{position:relative;isolation:isolate}
+.pic::before{content:"";position:absolute;z-index:-1;left:50%;bottom:4px;width:min(78%,250px);aspect-ratio:1.1;transform:translateX(-50%) rotate(-4deg);background:var(--blob,var(--seed));opacity:.38;filter:url(#rough);border-radius:58% 42% 47% 53%/52% 46% 54% 48%}
+.pic[data-b=c]::before{--blob:var(--pink);opacity:.5}.pic[data-b=n]::before{--blob:var(--linen);opacity:.5}
+@keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(.92,1.06)}}
+.fl{transform-origin:50% 100%;transform-box:fill-box;animation:flick 1.6s ease-in-out infinite}
+@keyframes drop{0%{transform:translateY(-60px);opacity:0}15%{opacity:1}45%{transform:translateY(0);opacity:1}55%{transform:translateY(3px)}65%,100%{transform:translateY(0);opacity:1}}
+.drop{animation:drop 3s ease-in-out infinite}
+@keyframes rise{0%,10%{transform:scaleY(0)}70%,100%{transform:scaleY(1)}}
+@keyframes stm{0%,8%{opacity:0}12%,66%{opacity:1}72%,100%{opacity:0}}
+@keyframes rd0{0%,68%{opacity:1}72%,100%{opacity:0}}
+@keyframes rd1{0%,68%{opacity:0}72%,100%{opacity:1}}
+.rise{transform-origin:50% 100%;transform-box:fill-box;animation:rise 4s ease-in-out infinite}
+@keyframes stir{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes swirl{to{stroke-dashoffset:-24}}
+.stir{transform-origin:50% 0;transform-box:fill-box;animation:stir 1.6s ease-in-out infinite}.swirl{animation:swirl 1s linear infinite}
+@keyframes drift{0%,50%{transform:translate(0,0)}60%,74%{transform:translate(26px,-14px)}84%,100%{transform:translate(0,0)}}
+@keyframes cside{0%,6%{transform:none}30%,100%{transform:translateY(45px) scaleY(.1)}}
+@keyframes cwick{0%,6%{opacity:1;transform:none}30%{opacity:1;transform:translateY(45px) scaleY(.1)}34%,100%{opacity:0;transform:translateY(45px) scaleY(.1)}}
+@keyframes cfade{0%{opacity:0}3%,95%{opacity:1}100%{opacity:0}}
+@keyframes ctop{0%,6%{transform:translateY(-45px) scale(.75,.125)}30%,100%{transform:none}}
+@keyframes czoom{0%,34%{transform:scale(1)}46%,100%{transform:scale(1.6)}}
+@keyframes clens{0%,34%{opacity:0}46%,94%{opacity:1}100%{opacity:0}}
+.cside{transform-origin:100px 50px;transform-box:view-box;animation:cside 8s ease-in-out infinite}.cwick{transform-origin:100px 50px;transform-box:view-box;animation:cwick 8s ease-in-out infinite}.ctop{transform-origin:100px 95px;transform-box:view-box;animation:ctop 8s ease-in-out infinite}.cfade{animation:cfade 8s linear infinite}.czoom{transform-origin:100px 95px;transform-box:view-box;animation:czoom 8s ease-in-out infinite}.clens{animation:clens 8s linear infinite}
+@keyframes nudge{0%,68%{opacity:0}71%,82%{opacity:1}85%,100%{opacity:0}}
+@keyframes okr{0%,86%{opacity:0}89%,96%{opacity:1}100%{opacity:0}}
+.drift{animation:drift 8s ease-in-out infinite}.nudge{animation:nudge 8s linear infinite}.okr{animation:okr 8s linear infinite}
+@keyframes tsc{0%{transform:translateX(60px);opacity:0}12%{opacity:1}28%,58%{transform:none;opacity:1}76%,100%{transform:translateX(60px);opacity:0}}
+@keyframes tb1{0%,30%{transform:rotate(12deg)}40%,58%{transform:none}70%,100%{transform:rotate(12deg)}}
+@keyframes tb2{0%,30%{transform:rotate(-12deg)}40%,58%{transform:none}70%,100%{transform:rotate(-12deg)}}
+@keyframes tcut{0%,40%{transform:none;opacity:1}66%{transform:translate(-16px,34px) rotate(-70deg);opacity:0}86%{transform:none;opacity:0}96%,100%{transform:none;opacity:1}}
+.tsc,.tb1,.tb2{transform-box:view-box}.tsc{animation:tsc 4s ease-in-out infinite}.tb1{animation:tb1 4s ease-in-out infinite}.tb2{animation:tb2 4s ease-in-out infinite}
+.tcut{transform-origin:50% 100%;transform-box:fill-box;animation:tcut 4s ease-in-out infinite}
+.stm{animation:stm 4s linear infinite}.rd0{animation:rd0 4s linear infinite}.rd1{animation:rd1 4s linear infinite}
+@media(prefers-reduced-motion:reduce){.stir,.swirl,.fl,.drop,.rise,.stm,.rd0,.rd1,.drift,.nudge,.okr,.cside,.ctop,.czoom,.clens,.cwick,.cfade,.tsc,.tb1,.tb2,.tcut{animation:none}.tcut{opacity:0}.stm,.rd0,.nudge,.cside,.cwick{opacity:0}.sec i b,.toast{transition:none}}
+
+/* rhythm: serif opens a section, sans body groups beneath it */
+.kicker{margin:10px 0 10px}
+h1{margin:0 0 18px}
+h2{margin:30px 0 8px;font-size:22px}h3{margin:24px 0 6px}
+#step>p,#step>ol,#step>ul{margin-bottom:16px}
+.plain li{margin-bottom:10px}
+.note,.timer,.skip,.res,.ladder,.sum{margin:20px 0}
+details{margin-top:28px;padding-top:14px}
+summary{font:600 17px Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100}
+.pic{padding:10px 0 14px}
+.gate.mini{margin:10px 0 4px}
+label.f{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand" id="brand">Your first jar candle</div>
+    <div class="units" id="units" role="group" aria-label="Units">
+      <div class="seg" role="group" aria-label="Temperature"><button id="uF" aria-pressed="true">°F</button><button id="uC" aria-pressed="false">°C</button></div><div class="seg" role="group" aria-label="Weight"><button id="uOz" aria-pressed="true">oz</button><button id="uG" aria-pressed="false">g</button></div>
+    </div>
+  </div>
+  <div class="secs" id="secs"></div>
+</header>
+<main class="wrap">
+  <div class="pic" id="pic" aria-hidden="true"></div>
+  <div id="step"></div>
+</main>
+<nav class="bar" id="bar"><div>
+  <button class="btn" id="back">Back</button>
+  <span class="count" id="count"></span>
+  <button class="btn main" id="next">Next</button>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+<script src="qr.js"></script>
+<script>
+{
+/* ===== Defaults (the event kit). Hosts change these on the setup screen. ===== */
+/* Workshop links and QR codes point to the copy outside claude.ai, so phones with the Claude app still open it in the browser. */
+const APP_URL = "https://yzhao257.github.io/jar-candle/";
+const WAXES = {
+  coco:{n:"Coconut apricot", heatF:210, addF:200, pourF:190, maxLoad:10, cureMin:7, cureBest:14},
+  soy: {n:"Container soy",   heatF:185, addF:185, pourF:135, maxLoad:10, cureMin:3, cureBest:14},
+  para:{n:"Paraffin blend",  heatF:190, addF:185, pourF:170, maxLoad:10, cureMin:2, cureBest:7},
+  other:{n:"Other"}
+};
+const ITEMS = [
+ ["wax","Wax","The body of the candle. Container wax is soft and clings to glass.","s"],
+ ["jar","Jar","Holds the candle. Must be heat-safe, with no cracks or chips.","s"],
+ ["wick","Wick","The part that burns: cotton string or a wooden strip, held down by a metal tab or clip.","s"],
+ ["lid","Lid","Keeps dust out and helps the scent last.","s"],
+ ["frag","Fragrance oil","Scent made for candles, measured by weight. Optional.","s"],
+ ["colour","Colorant","Mica powder for shimmer, or candle dye for solid colour. Optional.","s"],
+ ["melter","Wax melter or double boiler","Melts wax gently. Never heat wax directly on a burner.","t"],
+ ["therm","Thermometer","Tells you when to add things and when to pour. Your most important tool.","t"],
+ ["pitcher","Mixing and pouring container","A heat-safe pitcher with a spout, for mixing and a steady pour.","t"],
+ ["scale","Kitchen scale","Weighs the wax and fragrance oil.","t"],
+ ["stir","Stirring stick","Wooden or silicone. Stir gently so you don't whip in air.","t"],
+ ["holder","Wick holder","A bar, clothespin or chopsticks that keeps a cotton wick centred.","t"],
+ ["towel","Paper towels and a covered table","For drips and quick clean-up.","t"],
+ ["heatgun","Heat gun or hair dryer","Optional. Warms a cold jar and smooths a bumpy top.","t"]
+];
+const DEF = {people:12, jarOz:10, wick:"w", wicks:1, wax:"coco", waxName:"", heatF:210, addF:200, pourF:190, maxLoad:10, cureMin:7, cureBest:14, setMin:120,
+  frag:1, fragPct:8, fragName:"", colour:"m", event:"", tunit:"F", wunit:"oz", provided:ITEMS.map(x=>x[0]).join(".")};
+
+/* ===== Workshop link: settings live in a plain #name (letters, digits, hyphens only) ===== */
+const hx = s => Array.from(new TextEncoder().encode(s||"")).map(b=>b.toString(16).padStart(2,"0")).join("");
+const unhx = h => { try { return new TextDecoder().decode(new Uint8Array((h.match(/../g)||[]).map(x=>parseInt(x,16)))); } catch(e) { return ""; } };
+const FIELDS = ["people","jarOz","wick","wicks","wax","heatF","addF","pourF","maxLoad","cureMin","cureBest","frag","fragPct","colour"];
+const TEXTF = ["wick","wax","colour"];
+/* v2: one short base-36 number (mixed radix), plus hex text only when an event or wax name is set */
+const WAXK = Object.keys(WAXES);
+const RADIX = [["people",501,1],["jarOz",65,2],["wick",2],["wicks",5,1],["wax",4],["heatF",400,1],["addF",400,1],["pourF",400,1],["maxLoad",41,2],["cureMin",91,1],["cureBest",181,1],["frag",2,1],["fragPct",41,2],["colour",3],["mask",16384,1],["tunit",2],["wunit",2],["setMin",1441,1],["hasE",2,1],["hasW",2,1]];
+const ENUM = {wick:["w","c"], wax:WAXK, colour:["m","c","n"], tunit:["F","C"], wunit:["oz","g"]};
+function encode(c){
+  const v = {...c, mask: ITEMS.reduce((m,x,i)=> c.provided.split(".").includes(x[0]) ? m + 2**i : m, 0), hasE: c.event?1:0, hasW: c.wax==="other" && c.waxName ? 1 : 0};
+  let n = 0n;
+  for (const [k,r,sc] of RADIX) { const d = ENUM[k] ? Math.max(0, ENUM[k].indexOf(v[k])) : Math.min(r-1, Math.max(0, Math.round((+v[k]||0)*sc))); n = n*BigInt(r) + BigInt(d); }
+  return "w2" + n.toString(36) + (v.hasE ? "-" + hx(c.event) : "") + (v.hasW ? "-" + hx(c.waxName) : "");
+}
+function decode2(h){
+  const p = h.replace(/^#/,"").split("-"); if (!/^w2[0-9a-z]+$/.test(p[0])) return null;
+  let n = 0n; for (const ch of p[0].slice(2)) n = n*36n + BigInt(parseInt(ch,36));
+  const v = {};
+  for (const [k,r,sc] of [...RADIX].reverse()) { const d = Number(n % BigInt(r)); n = n / BigInt(r); v[k] = ENUM[k] ? ENUM[k][d] : d/sc; }
+  if (v.wax===undefined || v.wick===undefined || v.colour===undefined) return null;
+  const c = {...DEF}; let i = 1;
+  for (const [k] of RADIX) if (!["mask","hasE","hasW"].includes(k)) c[k] = v[k];
+  c.provided = ITEMS.filter((x,j)=> Math.floor(v.mask/2**j)%2).map(x=>x[0]).join(".");
+  c.event = v.hasE ? unhx(p[i++]||"") : ""; c.waxName = v.hasW ? unhx(p[i++]||"") : "";
+  if (!c.setMin) c.setMin = DEF.setMin;
+  return c;
+}
+function decode(h){
+  if (/^#?w2/.test(h)) return decode2(h);
+  const p = h.replace(/^#/,"").split("-"); if (p[0]!=="w" || p[1]!=="1" || p.length < 17) return null;
+  const c = {...DEF}; let i = 2;
+  for (const k of FIELDS) { const v = p[i++]; c[k] = TEXTF.includes(k) ? v : +v/10; if (!TEXTF.includes(k) && !isFinite(c[k])) return null; }
+  const mask = parseInt(p[i++]||"0",36) || 0;
+  c.provided = ITEMS.filter((x,j)=> Math.floor(mask/2**j)%2).map(x=>x[0]).join(".");
+  c.event = unhx(p[i++]||""); c.fragName = unhx(p[i++]||""); c.waxName = unhx(p[i++]||"");
+  const u = p[i++]||""; c.tunit = u[0]==="C" ? "C" : "F"; c.wunit = u[1]==="g" ? "g" : "oz";
+  const sm = +p[i++]; c.setMin = isFinite(sm) && sm>0 ? sm : DEF.setMin;
+  if (!"wc".includes(c.wick) || !"mcn".includes(c.colour) || !WAXES[c.wax]) return null;
+  return c;
+}
+
+/* ===== State ===== */
+const hash = location.hash;
+const W_HASH = /^#w(-|2)/.test(hash) ? decode(hash) : null;
+const view = hash==="#host-setup" ? "host" : (W_HASH || hash==="#self") ? "guide" : "choose";
+const W_CFG = view==="guide" ? W_HASH : null;
+const WS = !!W_CFG;
+const KEY = "jcg2:" + (WS ? hash.slice(0,200) : "self");
+const load = (k, d) => { try { const s = JSON.parse(localStorage.getItem(k)); return s ? Object.assign(d, s) : d; } catch(e) { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+const base = W_CFG || DEF;
+const fresh = () => ({i:0, unit:base.tunit==="C"?"C":"F", wunit:base.wunit==="g"?"g":"oz", ticks:{}, gates:{}, timers:{}, dismissed:{}, pouredAt:null,
+  plan:{jarOz:base.jarOz, wick:base.wick, wicks:base.wicks, wax:base.wax, waxName:base.waxName, heatF:base.heatF, addF:base.addF, pourF:base.pourF,
+        maxLoad:base.maxLoad, cureMin:base.cureMin, cureBest:base.cureBest, frag:base.frag, fragPct:Math.max(5, Math.min(base.fragPct, base.maxLoad)), colour:base.colour}});
+let S = load(KEY, fresh());
+if (!S.wunit || !WS && S.wunit==="oz" && S.unit==="C" && !S.wset) { S.wunit = S.unit==="C" ? "g" : "oz"; }
+S.plan.fragPct = Math.max(5, Math.min(S.plan.fragPct, S.plan.maxLoad));
+const save = () => store(KEY, S);
+const P = () => S.plan;
+const provided = id => WS && W_CFG.provided.split(".").includes(id);
+const colourOK = v => !WS || v==="n" || v===W_CFG.colour;
+if (!colourOK(S.plan.colour)) S.plan.colour = W_CFG.colour;
+
+/* ===== Helpers ===== */
+const $ = id => document.getElementById(id);
+const PIC = $("pic");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T = f => S.unit==="F" ? `${Math.round(f)}°F` : `${Math.round((f-32)*5/9)}°C`;
+const W = oz => S.wunit!=="g" ? `${+oz.toFixed(1)} oz` : `${Math.round(oz*28.35)} g`;
+const waxOz = () => P().jarOz * 0.8;
+const fragOz = () => P().frag ? waxOz() * P().fragPct / 100 : 0;
+const pourWax = () => S.actualWax || waxOz();
+const fragNow = () => P().frag ? pourWax() * P().fragPct / 100 : 0;
+const waxLabel = () => P().wax==="other" ? (P().waxName || "Your wax") : WAXES[P().wax].n;
+const setMin = () => WS ? W_CFG.setMin : DEF.setMin;
+const hrs = m => { if (m<60) return `${Math.round(m)} min`; const h = +(m/60).toFixed(2); return `${h} hour${h===1?"":"s"}`; };
+const colourLabel = c => ({m:"Mica powder", c:"Candle dye", n:"No colour"})[c];
+const more = (sum, html) => `<details class="info"><summary><span class="ii" aria-hidden="true">i</span><span>${sum}</span><em>Good to know</em></summary>${html}</details>`;
+const gate = (id, txt, cls="") => `<button class="gate ${cls}" data-gate="${id}" aria-pressed="${!!S.gates[id]}"><span aria-hidden="true">${S.gates[id] ? "✓" : "○"}</span>${txt}</button>`;
+const tStart = () => `<li>Wax must be <b>exactly ${T(P().addF)}</b> before you add anything. Hotter: wait. Cooler: ${WS ? "take it to your host." : `rewarm, never above ${T(P().heatF)}.`}<br>${gate("tstart", `It's ${T(P().addF)}`, "mini")}</li>`;
+const tEnd = () => `<li>${P().colour==="n" && !P().frag ? `Pour at <b>${T(P().pourF)}</b>. ` : ""}Wax must be <b>no lower than ${T(P().pourF*0.95)}</b> to pour. Lower: ${WS ? "take it to your host." : `rewarm, never above ${T(P().heatF)}.`}<br>${gate("tafter", `It's ${T(P().pourF*0.95)} or higher`, "mini")}</li>`;
+const tbox = (id, f, lead, tip) => `<div class="note hot"><small>${lead}</small><div class="big" style="color:var(--flame)">${T(f)}</div><p class="muted" style="margin:0 0 4px">${tip}</p>${gate(id, `My thermometer reads ${T(f)}`)}</div>`;
+const timer = (id, min, label) => `<div class="timer" data-timer="${id}" data-min="${min}"><div><div class="t">--:--</div><small>${label}</small></div><button class="btn" data-tstart="${id}">Start</button><button class="btn" data-treset="${id}">Reset</button></div>`;
+const lockNote = () => `<div class="lock"><b>Provided by your host.</b> Shown so you know what to look for next time.</div>`;
+const fmtDay = d => d.toLocaleDateString([], {weekday:"short", month:"short", day:"numeric"});
+const fmtTime = d => d.toLocaleString([], {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(()=>t.classList.remove("on"), 1800); };
+const opt = (attr, val, cur, title, sub, dis) => `<button class="opt" data-${attr}="${val}" aria-pressed="${String(cur)===String(val)}" ${dis?"disabled":""}><b>${title}</b>${sub?`<span>${sub}</span>`:""}</button>`;
+const num = (id, label, val, step, dis, min=0, max=999) => `<label class="f">${label}<input data-plan="${id}" type="number" inputmode="decimal" step="${step}" min="${min}" max="${max}" value="${val}" ${dis?"disabled":""}></label>`;
+
+function skipCard(kind){
+  const id = "skip-"+kind, isFrag = kind==="frag", what = isFrag ? "fragrance" : "colour";
+  if (!isFrag && WS && W_CFG.colour==="n") return `<div class="skip"><p style="margin:0">No colour for this workshop. Nothing to do here.</p></div>`;
+  if (S.dismissed[id]) return `<div class="skip"><p style="margin:0">You're skipping ${what}. Nothing to do here. <button class="chip" data-undismiss="${id}">Show options</button></p></div>`;
+  return `<div class="skip"><p><b>You skipped ${what} in your plan. Add it now?</b></p><div class="row">
+    ${isFrag ? `<button class="btn main" data-addfrag="1">Yes, add fragrance</button>` : `${colourOK("m") ? `<button class="btn main" data-addcolour="m">Add mica</button>` : ""}${colourOK("c") ? `<button class="btn main" data-addcolour="c">Add candle dye</button>` : ""}`}
+    <button class="btn" data-dismiss="${id}">No thanks</button></div></div>`;
+}
+
+/* ===== Steps ===== */
+const divider = (s, pic, title, line) => ({s, m:0, div:1, pic, h:()=>title, b:()=>""});
+const SECS = ["Start","Supplies","Plan","Make","Cure"];
+const SECNAMES = ["Start","Supplies and tools","Plan ahead","Guided steps","Cure"];
+const STEPS = [
+ {s:0, m:1, pic:"jar", h:()=> WS ? "Welcome to the candle workshop" : "Let's make your first jar candle", b:()=>`
+  ${WS && W_CFG.event ? `<p class="kicker" style="font-size:18px">${esc(W_CFG.event)}</p>` : ""}
+  <table class="sum"><tbody>
+      <tr><td>You'll be guided</td><td>From melting the wax to pouring your candle</td></tr>
+    <tr><td>You'll leave with</td><td>Your own jar candle</td></tr>
+    <tr><td>${WS ? "Time at the workshop" : "Hands-on time"}</td><td>About ${minsToPour()} minutes</td></tr>
+  </tbody></table>
+  ${WS ? "" : `<p class="muted">Hosting a group? <a href="#host-setup" id="toHost">Set up a workshop link</a>.</p>`}`},
+ divider(1, "jar", "Gather what you need", "Tick things off as you find them."),
+ {s:1, m:2, pic:"jar", h:()=>"Supplies", b:()=>`<p>These go into the candle. Tick each one as you find it.</p>${itemList("s")}`},
+ {s:1, m:2, pic:"jar", h:()=>"Tools", b:()=>`<p>These help you make it.</p>${itemList("t")}
+  ${more("Where to buy", `<p>Candle suppliers sell starter kits with everything above. <a href="https://makesy.com/collections/candle-making-supplies">Example supplies</a> · <a href="https://makesy.com/blogs/news/the-ultimate-candle-making-guide">A full beginner's guide</a></p>`)}`},
+ divider(2, "jar", "Plan your candle", "A few quick choices before you start. The amounts work themselves out."),
+ {s:2, m:1, pic:"jar", self:1, prov:"jar", h:()=>"A. Jar size", b:()=>`
+  ${WS ? lockNote() : `<p>Jar size decides how much wax you need. Check the label or supplier listing for its size in fl oz.</p>`}
+  <div class="grid2">${num("jarOz","Jar size (fl oz)",P().jarOz,1,WS,2,32)}</div>
+  <div class="res"><div><small>Wax you'll need</small><span class="big" id="rWax">${W(waxOz())}</span></div></div>
+  <p class="muted">Estimate: about 0.8 oz of wax per fl oz of jar, leaving 1 cm (½ inch) of space at the top.</p>
+  ${more("Choosing a jar", `<p>Heat-safe glass is the classic choice; ceramic and metal work too. Wider jars need a thicker wick or more wicks. <a href="https://makesy.com/collections/vessels">Jar options</a></p>`)}`},
+ {s:2, m:1, pic:"wick", self:1, prov:"wick", h:()=>"B. Wick", b:()=>`
+  ${WS ? lockNote() : `<p>Pick the wick type and how many go in the jar.</p>`}
+  <div class="opts">${opt("wick","w",P().wick,"Wooden","Gentle crackle. Stands on its own clip.",WS)}${opt("wick","c",P().wick,"Cotton","Steady flame. Needs a wick holder.",WS)}</div>
+  <div class="grid2">${num("wicks","Wicks per jar",P().wicks,1,WS,1,4)}</div>
+  <p class="muted">${P().wick==="w" ? "Wooden wick tip: trim it short, about 3 mm (⅛ inch), before every burn." : "Cotton wick tip: trim it to about 6 mm (¼ inch) before every burn."}</p>
+  ${more("Sizing a wick", `<p>The wick width should match the jar width. Most jars up to 3 inches across need one wick. <a href="https://makesy.com/pages/makesy-wick-selection-guide">Wick selection guide</a> · <a href="https://makesy.com/pages/wooden-wick-selection-guide">Wooden wick guide</a></p>`)}`},
+ {s:2, m:1, pic:"therm", t:"add", self:1, prov:"wax", h:()=>"C. Wax and its temperatures", b:()=>`
+  ${WS ? lockNote() : `<p>Each wax has its own temperatures. Pick a type to load typical numbers, then replace them with your supplier's numbers if you have them.</p>`}
+  <div class="opts">${Object.entries(WAXES).map(([k,v])=>opt("wax",k,P().wax,v.n,"",WS)).join("")}</div>
+  ${P().wax==="other" ? `<label class="f">Wax name<input data-plan="waxName" type="text" maxlength="30" value="${esc(P().waxName)}" ${WS?"disabled":""}></label>` : ""}
+  <div class="grid2">
+   ${num("heatF","Melt, never above (°F)",P().heatF,1,WS,100,260)}
+   ${num("addF","Add colour and fragrance at (°F)",P().addF,1,WS,100,260)}
+   ${num("pourF","Pour at (°F)",P().pourF,1,WS,90,260)}
+   ${num("maxLoad","Max fragrance load (%)",P().maxLoad,.5,WS,1,15)}
+   ${num("cureMin","Cure at least (days)",P().cureMin,1,WS,0,30)}
+   ${num("cureBest","Best scent after (days)",P().cureBest,1,WS,0,60)}
+  </div>
+  <p class="muted">Entered in °F because supplier labels usually are.</p>
+  ${more("Where these numbers come from", `<p>The coconut apricot numbers come from retailer instructions for Ceda Serica coconut apricot wax: heat to 200 to 210°F, add fragrance near 200°F, pour around 190°F, cure 1 to 2 weeks. Soy and paraffin numbers are typical; always prefer your supplier's label. <a href="https://calcandlesupply.com/coco-apricot-wax-instructions">Coconut apricot instructions</a> · <a href="https://makesy.com/blogs/news/the-ultimate-candle-making-guide">Cure times by wax</a></p>`)}`},
+ {s:2, m:1, pic:"jar", h:()=>"D. Fragrance", b:()=>`
+  <p>Scented or not, and how strong?</p>
+  <div class="opts">${opt("frag",1,P().frag,"Add fragrance","")}${opt("frag",0,P().frag,"No fragrance","Unscented")}</div>
+  ${P().frag ? `<label class="f">Strength: <span id="pctOut">${P().fragPct}%</span><input type="range" data-plan="fragPct" min="5" max="${P().maxLoad}" step="0.5" value="${P().fragPct}"></label>
+  <p class="muted" style="display:flex;justify-content:space-between;gap:8px"><span>5% light</span><span>${P().maxLoad}% strongest</span></p>
+` : ""}
+  ${gate("dfrag","I've decided on fragrance")}
+  ${more("About fragrance oils", `<p>More isn't always better. Past the wax's max load, oil can seep out or make the candle smoky. 8% is a good start.</p><p>Use oils made for candles. Essential oils and perfumes often burn poorly. <a href="https://makesy.com/pages/makesy-fragrance-percentage-chart">Fragrance percentage chart</a></p>`)}`},
+ {s:2, m:1, pic:"jar", h:()=>"E. Colour", b:()=>`
+  <p>Pick how you'd like to colour your candle.</p>
+  <div class="opts">${[["m","Mica powder","Soft colour with shimmer"],["c","Candle dye","Even, solid colour"],["n","No colour","Natural wax"]].filter(([v])=>colourOK(v)).map(([v,t,s])=>opt("colour",v,P().colour,t,s)).join("")}</div>
+  <p class="muted">A little goes a long way: wax looks darker when liquid and lightens as it sets.</p>
+  ${gate("dcol","I've decided on colour")}
+  ${more("Mica vs dye", `<p><b>Dye</b> dissolves for an even colour. <b>Mica</b> doesn't dissolve; it hangs in the wax and shimmers, but too much can clog the wick (wooden wicks cope better than cotton). You can also brush mica onto the top once the candle has set. <a href="https://makesy.com/blogs/news/how-to-use-mica-in-a-candle-1">How to use mica</a></p>`)}`},
+ {s:2, m:1, pic:"jar", h:()=>"F. Your candle plan", b:()=>`
+  <table class="sum"><tbody>
+   ${WS ? "" : `<tr><td>Jar size</td><td>${P().jarOz} fl oz</td></tr>
+   <tr><td>Wick</td><td>${P().wicks} × ${P().wick==="w"?"wooden":"cotton"}</td></tr>
+   <tr><td>Wax</td><td>${esc(waxLabel())}</td></tr>
+   <tr><td>Wax to weigh</td><td>${W(waxOz())} on the scale</td></tr>`}
+   <tr><td>Fragrance</td><td>${P().frag ? `Yes, ${W(fragOz())} (${P().fragPct}%)` : "No"}</td></tr>
+   <tr><td>Colour</td><td>${P().colour==="n" ? "No" : P().colour==="m" ? "Yes, a small pinch of mica" : "Yes, 1 to 2 drops of dye"}</td></tr>
+  </tbody></table>
+  ${WS ? "" : `<div class="ladder">
+   ${WS ? "" : `<div class="rung"><b>${T(P().heatF)}</b><span><b>Melt</b> until clear. Never hotter.</span></div>`}
+   <div class="rung"><b>${T(P().addF)}</b><span>Wax goes into your mixing container at this or warmer. Add <b>colour</b> and <b>fragrance</b> at this, no hotter.</span></div>
+   <div class="rung"><b>${T(P().pourF)}</b><span><b>Pour</b> into the jar.</span></div>
+   <div class="rung"><b>${hrs(setMin())}+</b><span><b>Let it set</b> after pouring. Don't move the jar for at least ${hrs(setMin())}.</span></div>
+  </div>`}
+  ${S.gates.dfrag && S.gates.dcol ? "" : `<p class="note">Go back and tick ${!S.gates.dfrag && !S.gates.dcol ? "fragrance and colour" : !S.gates.dfrag ? "fragrance" : "colour"} once you've decided.</p>`}
+  <p class="muted">You can come back and change your plan. Amounts in later steps update.</p>`},
+ divider(3, "pour", "Time to get hands-on", "Hot wax from here on. Clear your space and keep your thermometer close."),
+ {s:3, m:20, self:1, pic:"therm", t:"heat", h:()=>"Melt the wax", b:()=>`
+  <ol class="plain"><li>Weigh out <b>${W(waxOz()*1.1)}</b> of wax (a little extra for spills).</li><li>Melt it in a wax melter or double boiler, stirring now and then.</li><li>Heat until fully clear, but never above <b>${T(P().heatF)}</b>. This takes 15 to 30 minutes depending on the amount. Never leave it unattended.<br>${gate("heat", `Clear, and no hotter than ${T(P().heatF)}`, "mini")}</li></ol>`},
+ {s:3, m:3, pic:"wick", h:()=>"Fix the wick in the centre", b:()=>`
+  <ol class="plain"><li>Peel the sticker and press the ${P().wick==="w"?"clip":"tab"} firmly to the <b>centre</b> of the jar bottom.</li>
+  ${P().wicks>1 ? `<li>${P().wicks} wicks? Space them evenly between centre and edge.</li>` : ""}
+  <li>${P().wick==="w" ? "Check it stands upright." : "Pull it straight and clip it in a wick holder."}<br>${gate("wick","Centred and upright","mini")}</li></ol>
+  <p class="muted">Cold room (below 65°F / 18°C)? Warm the jar briefly first.</p>`},
+ {s:3, m:3, pic:"none", t:"add", h:()=>"Wax into the mixing container", b:()=>`
+  <ol class="plain"><li>Put your mixing container on the scale and zero it.</li><li><label class="f" style="font-weight:400">Pour in wax until the scale reads <b>${W(waxOz())}</b>, or enter the actual reading (${S.wunit==="g"?"g":"oz"}):<input data-actual="1" type="number" inputmode="decimal" step="${S.wunit==="g"?1:0.1}" min="0" placeholder="${S.wunit==="g"?Math.round(waxOz()*28.35):+waxOz().toFixed(1)}" value="${S.actualWax ? (S.wunit==="g" ? Math.round(S.actualWax*28.35) : +S.actualWax.toFixed(1)) : ""}"></label></li></ol>
+`},
+ {s:3, m:3, pic:"stir", t:"add", h:()=>"Add colour (optional)", b:()=> P().colour==="n" ? skipCard("colour") : `
+  <ol class="plain">${tStart()}${P().colour==="m" ? `<li>Add <b>${Math.max(1, Math.round(pourWax()/8))>1 ? `${Math.max(1, Math.round(pourWax()/8))} small pinches` : "a small pinch"}</b> of mica, just what you can pick up between finger and thumb.</li><li>Stir until there are no streaks.</li>` : `<li>Add <b>1 to 2 drops</b> of liquid dye, or a small shaving of a dye chip.</li><li>Stir until no streaks remain.</li>`}
+  <li>Drip a little onto a paper towel to see the set colour. Add more a little at a time for deeper colour.</li></ol>`},
+ {s:3, m:3, pic:"stirfrag", t:"add", h:()=>"Add fragrance (optional)", b:()=> !P().frag ? skipCard("frag") : `
+  <ol class="plain">${P().colour!=="n" ? "" : tStart()}<li>Put your mixing container ${P().colour!=="n" ? "back " : ""}on the scale and zero it.</li>
+  <li>Pour in your <b>${W(fragNow())}</b> of fragrance oil (${P().fragPct}%${S.actualWax ? ` of your ${W(S.actualWax)} of wax` : ""}).</li>
+  <li>Stir <b>gently but steadily for 1 minute</b>. Don't whip in air.</li></ol>
+  ${timer("stir",1,"Stir the whole time")}
+  `},
+ {s:3, m:8, pic:"pourmid", t:"pour", pour:1, h:()=>"Pour your candle", b:()=>`
+  <ol class="plain"><li>Set the jar on a flat, draft-free spot. Don't move it for ${hrs(setMin())} after pouring.<br>
+  ${gate("spot","My jar is in its spot","mini")}</li>
+  ${tEnd()}${P().colour==="m" ? `<li>Give it one last stir.</li>` : ""}
+  <li>Pour in a <b>slow, steady stream</b> between the wick and the jar wall.</li><li>Leave about <b>1 cm (½ inch)</b> of space at the top.</li></ol>
+  ${S.pouredAt ? `<div class="note">Poured at <b>${fmtTime(new Date(S.pouredAt))}</b>. <button class="chip" id="unpour">Undo</button></div>` : `<button class="btn main" id="pour" style="width:100%">I've poured</button>`}`},
+ {s:3, m:1, pic:"centre", h:()=>"Keep the wick centred", b:()=>`
+  <p>While the wax is liquid the wick can drift. Look straight down at the top surface to check it's in the centre, and nudge it back if it isn't.</p>
+  <p>${P().wick==="w" ? "Wooden wicks usually stay put; just check it's still upright." : "Leave the wick holder on until the wax is solid."}</p>
+  <p>Don't tilt or move the jar.</p>`},
+ {s:3, get m(){ return setMin(); }, pic:"none", h:()=>"Cool and set", b:()=>`
+  <p>Leave the candle alone while it turns solid. Start the timer so you know when it's safe to move.</p>
+  ${timer("set",setMin(),"Don't move the jar until this finishes")}
+  <ul class="plain"><li>Keep it in a room around ${T(70)} to ${T(75)}.</li><li>Small dips or a rough top are only cosmetic.</li></ul>
+  ${more("Smoothing the top", `<p>Once set, a heat gun or hair dryer passed briefly over the top can smooth small bumps.</p>`)}`},
+ {s:3, m:2, pic:"trim", h:()=>"Trim the wick and add the lid", b:()=>`
+  <ol class="plain">${P().wick==="w" ? "" : `<li>Once the wax is solid, remove the wick holder.</li>`}<li>${P().wick==="w" ? "Once the wax is solid, trim" : "Trim"} the wick: <b>${P().wick==="w" ? "3 mm (⅛ inch) for wooden" : "6 mm (¼ inch) for cotton"}</b>.</li><li>Put the lid on once the jar is cool to the touch.</li></ol>`},
+ {s:3, m:4, rh:1, pic:"none", h:()=>"You've read every step", b:()=>`<p>Now do it for real. Tap <b>Start for real</b> to go back to the first hands-on step and follow along as you work.</p><button class="btn main" id="real" style="width:100%">Start for real</button>`},
+ divider(4, "cure", "Let it cure, then light it", "Now it just needs time. Here's when you can light it."),
+ {s:4, m:1, pic:"cure", h:()=>"Let it cure", b:()=>{
+  const t0 = S.pouredAt || Date.now(), d1 = new Date(t0 + P().cureMin*864e5), d2 = new Date(t0 + P().cureBest*864e5);
+  return `<p>Leave it with the lid on, at room temperature.</p>
+  <div class="res"><div><small>Wait at least</small><span class="big">${P().cureMin} days</span><small>Earliest: ${fmtDay(d1)}</small></div><div><small>Best scent after</small><span class="big">${P().cureBest} days</span><small>Around ${fmtDay(d2)}</small></div></div>
+  ${S.pouredAt ? "" : `<p class="muted">Dates assume you pour today. Tap "I've poured" on the pour step to use your real pour time.</p>`}`;}},
+ {s:4, m:1, pic:"none", h:()=>"Light it", b:()=>`
+  <ul class="plain"><li>First burn: let the melted wax reach the edges of the jar, about 1 hour per inch of jar width.</li><li>Never leave a burning candle unattended.</li></ul>
+  <button class="btn" id="restart" style="margin-top:16px">Start a new candle</button>`}
+];
+const live = () => STEPS.filter(x => !(x.rh && S.rh) && !(x.self && WS) && !(x.prov && provided(x.prov)));
+function itemList(kind){
+  return ITEMS.filter(x=>x[3]===kind && !(WS && (x[0]==="melter" || x[0]==="heatgun")) && !(x[0]==="holder" && P().wick==="w")).map(([id,n,what]) => `<label class="check"><input type="checkbox" data-tick="${id}" ${S.ticks[id]?"checked":""}><span><b>${n}</b>${provided(id)?`<span class="tag">Provided</span>`:""}<small>${what}</small></span></label>`).join("");
+}
+function minsToPour(){ const L = live(), end = L.findIndex(x=>x.pour); return L.slice(0,end+1).reduce((a,x)=>a+x.m,0) + (S.rh ? 0 : 4); }
+
+/* ===== Pictures ===== */
+const TINT = {m:"#FFB6A9", c:"#A1AED1", n:"#f3e9b4"};
+function jarSVG(kind, anim){
+  const fill = {pour:.85, set:.85, cure:.85}[kind] || 0, c = TINT[P().colour], top=40, bot=170, h=(bot-top-8)*fill, wood = P().wick==="w";
+  return `<svg viewBox="0 0 140 190"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs>
+  <ellipse cx="70" cy="176" rx="56" ry="7" fill="currentColor" opacity=".12"/>
+  ${fill ? `<path d="M22 ${bot-h} H118 V${bot-6} q0 6 -6 6 H28 q-6 0 -6 -6Z" fill="${c}"/><ellipse cx="70" cy="${bot-h}" rx="48" ry="5" fill="${c}"/>` : ""}
+  ${anim ? `<ellipse cx="70" cy="${bot-4}" rx="14" ry="3.5" fill="none" stroke="var(--flame)" stroke-width="2" stroke-dasharray="3 3"/>` : ""}<g class="${anim?"drop":""}"><line x1="70" y1="${bot-4}" x2="70" y2="${kind==="cure"?bot-h-10:(kind==="set"?bot-h-14:30)}" stroke="${wood?"#b07a45":"var(--ink)"}" stroke-width="${wood?5:2.4}"/>
+  <rect x="62" y="${bot-6}" width="16" height="4" rx="1" fill="var(--soft)"/></g>
+  ${kind==="cure" ? `<path class="fl" d="M70 ${bot-h-40} q11 14 0 26 q-11 -12 0 -26Z" fill="var(--flame)"/>` : ""}
+  <path d="M18 ${top} V${bot-4} q0 10 10 10 H112 q10 0 10 -10 V${top}" fill="none" stroke="var(--soft)" stroke-width="3"/>
+  <rect x="18" y="${top}" width="104" height="${bot-top+6}" rx="10" fill="url(#g)"/>
+  ${kind==="pour" ? `<path d="M118 6 l18 -2 l-6 22 q-12 4 -22 -4Z" fill="var(--plum)"/><path d="M108 22 q-14 10 -30 ${bot-h-30}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>` : ""}
+  </svg>`;
+}
+function pourSVG(){
+  const c = TINT[P().colour], wood = P().wick==="w";
+  return `<svg viewBox="0 0 200 190">
+  <ellipse cx="90" cy="180" rx="58" ry="6" fill="currentColor" opacity=".12"/>
+  <path d="M122 8 l40 -6 l-2 26 q-20 8 -36 -4Z" fill="var(--plum)"/>
+  <path d="M123 22 q-7 6 -8 20 V164" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect class="rise" x="41" y="104" width="98" height="66" fill="${c}"/>
+  <ellipse cx="115" cy="166" rx="11" ry="3" fill="none" stroke="var(--flame)" stroke-width="2" stroke-dasharray="3 3"/>
+  <line x1="90" y1="166" x2="90" y2="80" stroke="${wood?"#b07a45":"var(--ink)"}" stroke-width="${wood?5:2.4}"/>
+  <rect x="82" y="164" width="16" height="4" rx="1" fill="var(--soft)"/>
+  <path d="M38 60 V160 q0 12 12 12 H130 q12 0 12 -12 V60" fill="none" stroke="var(--soft)" stroke-width="3"/>
+  </svg>`;
+}
+function centreSVG(){
+  const c = TINT[P().colour], wood = P().wick==="w";
+  return `<svg viewBox="0 0 200 190">
+  <defs><clipPath id="lc"><circle cx="100" cy="95" r="86"/></clipPath></defs>
+  <g class="cfade">
+  <g clip-path="url(#lc)"><g class="czoom"><g>
+  <circle cx="100" cy="95" r="80" fill="var(--card)" stroke="var(--soft)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <circle cx="100" cy="95" r="74" fill="${c}"/>
+  <g class="clens"><path d="M100 30 V160 M35 95 H165" stroke="#000" stroke-opacity=".12" stroke-dasharray="3 5"/>
+  <circle cx="100" cy="95" r="13" fill="none" stroke="var(--flame)" stroke-width="2" stroke-dasharray="3 3"/></g>
+  <circle class="okr" cx="100" cy="95" r="13" fill="none" stroke="var(--ok)" stroke-width="3"/>
+  <g class="nudge"><path d="M121 85 L110 90" stroke="var(--flame)" stroke-width="3" stroke-linecap="round"/><path d="M104 93 l9 -1 l-4 -7Z" fill="var(--flame)"/></g>
+  <g class="drift">${wood ? `<rect x="92" y="93" width="16" height="4" rx="1" fill="#b07a45"/>` : `<circle cx="100" cy="95" r="3.5" fill="var(--ink)"/>`}</g>
+  </g></g></g>
+  <circle class="clens" cx="100" cy="95" r="86" fill="none" stroke="var(--plum)" stroke-width="4"/>
+  </g>
+  </svg>`;
+}
+function trimSVG(){
+  const c = TINT[P().colour], wood = P().wick==="w", top=40, bot=170, h=(bot-top-8)*.85, cy = bot-h-(wood?16:22), ws = wood?"#b07a45":"var(--ink)", sw = wood?5:2.4;
+  return `<svg viewBox="0 0 170 190">
+  <ellipse cx="70" cy="176" rx="56" ry="7" fill="currentColor" opacity=".12"/>
+  <path d="M22 ${bot-h} H118 V${bot-6} q0 6 -6 6 H28 q-6 0 -6 -6Z" fill="${c}"/><ellipse cx="70" cy="${bot-h}" rx="48" ry="5" fill="${c}"/>
+  <line x1="70" y1="${bot-4}" x2="70" y2="${cy}" stroke="${ws}" stroke-width="${sw}"/>
+  <rect x="62" y="${bot-6}" width="16" height="4" rx="1" fill="var(--soft)"/>
+  <g class="tcut"><line x1="70" y1="${cy}" x2="70" y2="24" stroke="${ws}" stroke-width="${sw}"/></g>
+  <path d="M18 ${top} V${bot-4} q0 10 10 10 H112 q10 0 10 -10 V${top}" fill="none" stroke="var(--soft)" stroke-width="3"/>
+  <g class="tsc" style="transform-origin:100px ${cy}px">
+   <g class="tb1" style="transform-origin:100px ${cy}px"><path d="M102 ${cy} L58 ${cy-3} L58 ${cy}Z" fill="var(--soft)"/><path d="M100 ${cy} L124 ${cy+10}" stroke="var(--plum)" stroke-width="3" stroke-linecap="round"/><circle cx="132" cy="${cy+13}" r="7" fill="none" stroke="var(--plum)" stroke-width="3"/></g>
+   <g class="tb2" style="transform-origin:100px ${cy}px"><path d="M102 ${cy} L58 ${cy+3} L58 ${cy}Z" fill="var(--soft)"/><path d="M100 ${cy} L124 ${cy-10}" stroke="var(--plum)" stroke-width="3" stroke-linecap="round"/><circle cx="132" cy="${cy-13}" r="7" fill="none" stroke="var(--plum)" stroke-width="3"/></g>
+   <circle cx="100" cy="${cy}" r="2" fill="var(--ink)"/>
+  </g>
+  </svg>`;
+}
+function scaleSVG(){
+  const c = TINT.n;
+  return `<svg viewBox="0 0 200 190">
+  <ellipse cx="100" cy="182" rx="78" ry="6" fill="currentColor" opacity=".12"/>
+  <path d="M78 4 l40 -2 l-4 24 q-18 6 -34 -4Z" fill="var(--plum)"/>
+  <line class="stm" x1="86" y1="22" x2="98" y2="134" stroke="${c}" stroke-width="5" stroke-linecap="round"/>
+  <rect class="rise" x="73" y="92" width="54" height="45" fill="${c}"/>
+  <path d="M60 66 L70 72 L74 136 q0 3 3 3 H123 q3 0 3 -3 L130 72" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M130 84 q18 0 18 18 q0 16 -20 16" fill="none" stroke="var(--soft)" stroke-width="3"/>
+  <rect x="40" y="140" width="120" height="7" rx="3" fill="var(--soft)"/>
+  <rect x="28" y="147" width="144" height="30" rx="7" fill="var(--card)" stroke="var(--soft)" stroke-width="2"/>
+  <rect x="66" y="153" width="68" height="18" rx="3" fill="var(--bg)" stroke="var(--line)"/>
+  <text class="rd0" x="100" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" font-family="Fraunces,Georgia,serif">0</text>
+  <text class="rd1" x="100" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="var(--flame)" font-family="Fraunces,Georgia,serif">${W(waxOz())}</text>
+  </svg>`;
+}
+function stirSVG(bottle){
+  const c = TINT[P().colour];
+  return `<svg viewBox="0 0 200 190">
+  <ellipse cx="100" cy="150" rx="62" ry="6" fill="currentColor" opacity=".12"/>
+  <path d="M73 92 H127 L126 136 q0 3 -3 3 H77 q-3 0 -3 -3Z" fill="${c}"/>
+  <ellipse cx="100" cy="92" rx="27" ry="4" fill="${c}"/>
+  <ellipse class="swirl" cx="100" cy="92" rx="16" ry="2.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="6 6"/>
+  ${bottle ? `<ellipse cx="36" cy="141" rx="18" ry="3" fill="currentColor" opacity=".12"/><rect x="23" y="102" width="26" height="38" rx="5" fill="#a8581c"/><rect x="30" y="94" width="12" height="9" fill="#8a4716"/><rect x="28" y="82" width="16" height="13" rx="3" fill="var(--plum)"/><rect x="26" y="113" width="20" height="15" rx="2" fill="#fff" opacity=".85"/><path d="M31 120 h10" stroke="#a8581c" stroke-width="2" stroke-linecap="round"/>` : ""}
+  <rect class="stir" x="97" y="28" width="6" height="104" rx="3" fill="#b07a45"/>
+  <path d="M60 66 L70 72 L74 136 q0 3 3 3 H123 q3 0 3 -3 L130 72" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M130 84 q18 0 18 18 q0 16 -20 16" fill="none" stroke="var(--soft)" stroke-width="3"/>
+  </svg>`;
+}
+function thermSVG(t){
+  const pl = P(), lo = 60, hi = Math.max(230, pl.heatF+10), y = f => 170 - (Math.min(f,hi)-lo)/(hi-lo)*150;
+  const cur = {heat:pl.heatF, add:pl.addF, pour:pl.pourF}[t];
+  const marks = [[pl.heatF,"melt (max)"],[pl.addF,"colour + scent"],[pl.pourF,"pour"]].filter((m,i)=> !WS || i>0).sort((a,b)=>b[0]-a[0]);
+  let last = -99;
+  const out = marks.map(([f,l]) => { const ly = Math.max(y(f), last+32); last = ly;
+    return `<line x1="40" x2="52" y1="${y(f)}" y2="${y(f)}" stroke="var(--ink)" stroke-width="2"/><path d="M52 ${y(f)} L56 ${ly}" stroke="var(--soft)" fill="none"/><text x="58" y="${ly+5}" font-size="14" font-weight="700" fill="${f===cur?"var(--flame)":"var(--soft)"}" font-family="Fraunces,Georgia,serif">${T(f)}</text><text x="58" y="${ly+19}" font-size="11" fill="var(--soft)">${l}</text>`; }).join("");
+  return `<svg viewBox="0 0 170 ${Math.max(200,last+30)}"><rect x="22" y="12" width="16" height="164" rx="8" fill="var(--card)" stroke="var(--soft)" stroke-width="2"/>
+  <rect x="26" y="${y(cur)}" width="8" height="${170-y(cur)}" rx="4" fill="var(--flame)"/><circle cx="30" cy="180" r="14" fill="var(--flame)"/>${out}</svg>`;
+}
+
+/* ===== Guide ===== */
+function render(){
+  $("step").before(PIC);
+  const L = live(); S.i = Math.max(0, Math.min(S.i, L.length-1)); const st = L[S.i];
+  $("brand").innerHTML = WS ? `Candle workshop<small>${esc(W_CFG.event || "Set up by your host")}</small>` : `Your first jar candle<small>Self-guided</small>`;
+  $("secs").innerHTML = SECS.map((n,k) => { const all = L.filter(x=>x.s===k), idx = L.indexOf(all[0]), done = Math.max(0, Math.min(all.length, S.i-idx+1));
+    return `<button class="sec ${st.s===k?"on":""}" data-jump="${idx}"><i><b style="width:${done/all.length*100}%"></b></i>${n}</button>`; }).join("");
+  const early = S.i < L.findIndex(x=>x.s===3 && x.pic==="wick");
+  $("pic").hidden = (early && st.pic!=="therm") || (st.pic==="stir" && P().colour==="n") || st.pic==="none" || (st.pic==="stirfrag" && !P().frag);
+  $("pic").innerHTML = st.pic==="none" ? "" : st.pic==="stirfrag" ? (P().frag ? stirSVG(1) : "") : st.pic==="stir" ? (P().colour==="n" ? "" : stirSVG()) : st.pic==="centre" ? centreSVG() : st.pic==="trim" ? trimSVG() : st.pic==="pourmid" ? pourSVG() : st.pic==="scale" ? scaleSVG() : st.pic==="therm" ? thermSVG(st.t) + (early ? "" : jarSVG("wick")) : early ? "" : jarSVG(st.pic, st.pic==="wick");
+  document.querySelector("main").classList.toggle("divs", !!st.div); $("pic").dataset.b = P().colour;
+  const mins = st.m>=60 ? hrs(st.m) : `about ${st.m} min`;
+  $("step").innerHTML = `<div class="kicker">${st.div ? `Part ${st.s+1} of ${SECS.length}` : `<b>${String(L.filter(x=>!x.div).indexOf(st)+1).padStart(2,"0")}</b><span>${SECNAMES[st.s]} · ${mins}</span>`}</div><h1>${st.s===2 ? st.h().replace(/^[A-Z]\. /, "") : st.h()}</h1>${st.b()}`;
+  const pv = st.s===3 && !S.rh && !st.rh;
+  document.querySelector("main").classList.toggle("preview", pv && !st.div);
+  if (st.div && st.s===3) $("step").querySelector("h1").insertAdjacentHTML("afterend", S.rh ? `<p class="lead">Now do it for real, one step at a time.</p>` : `<div class="rtbig" role="note"><span class="eye" aria-hidden="true"><svg viewBox="0 0 48 30"><path d="M2 15 Q24 -6 46 15 Q24 36 2 15Z" fill="none" stroke="currentColor" stroke-width="3"/><circle class="pupil" cx="24" cy="15" r="6" fill="currentColor"/></svg></span><b>Read-through first</b></div><p class="lead">Read every hands-on step once. <b>Don't start anything yet.</b></p><p class="muted">At the end, you'll come back here to do it for real.</p>`);
+  else if (pv) $("step").querySelector(".kicker").insertAdjacentHTML("afterend", `<p class="rd"><span class="dot" aria-hidden="true"></span>Read-through · don't start yet</p>`);
+  const animated = st.pic==="wick" || st.pic==="cure" || st.pic==="scale" || st.pic==="stir" || st.pic==="stirfrag" || st.pic==="pourmid" || st.pic==="centre" || st.pic==="trim";
+  const li1 = st.pic==="scale" ? $("step").querySelector("ol.plain > li:nth-child(3)") : null;
+  if (li1) li1.append($("pic")); else if (animated) $("step").querySelector("h1").after($("pic")); else $("step").before($("pic"));
+  $("count").textContent = `Step ${S.i+1} of ${L.length}`;
+  $("back").disabled = S.i===0; $("next").disabled = S.i===L.length-1;
+  $("uF").setAttribute("aria-pressed", S.unit==="F"); $("uC").setAttribute("aria-pressed", S.unit==="C");
+  $("uOz").setAttribute("aria-pressed", S.wunit!=="g"); $("uG").setAttribute("aria-pressed", S.wunit==="g");
+  tick();
+}
+function tick(){
+  document.querySelectorAll("[data-timer]").forEach(el => {
+    const id = el.dataset.timer, tm = S.timers[id], total = el.dataset.min*60e3;
+    const left = tm ? (tm.end ? tm.end - Date.now() : tm.left) : total, l = Math.max(0, left);
+    const h = Math.floor(l/36e5), m = Math.floor(l/6e4)%60, s = Math.floor(l/1e3)%60;
+    el.querySelector(".t").textContent = (h ? `${h}:${String(m).padStart(2,"0")}` : `${m}`) + `:${String(s).padStart(2,"0")}`;
+    el.classList.toggle("done", !!tm && l===0);
+    el.querySelector("[data-tstart]").textContent = tm && tm.end && l>0 ? "Pause" : (l===0 ? "Done" : "Start");
+  });
+}
+const rtPop = () => { if ($("rtpop")) return; const m = document.createElement("div"); m.className = "modal"; m.id = "rtpop";
+  m.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="rth"><h2 id="rth">This is the read-through</h2><p>Just read for now. You'll come back and do each step after the last one.</p><div class="row"><button class="btn main" id="rtKeep">Keep reading</button><button class="btn" id="rtSkip">Skip to hands-on</button></div></div>`;
+  document.body.append(m); $("rtKeep").focus();
+  m.addEventListener("click", e => { if (e.target===m || e.target.id==="rtKeep") m.remove(); else if (e.target.id==="rtSkip") { m.remove(); startReal(); } }); };
+["pointerdown","click","focusin"].forEach(ev => document.addEventListener(ev, e => {
+  if (!document.querySelector("main.preview") || !e.target.closest) return;
+  const t = e.target.closest("main .gate, main .timer button, main #pour, main input"); if (!t) return;
+  e.preventDefault(); e.stopPropagation(); if (ev!=="pointerdown") { t.blur && t.blur(); rtPop(); } }, true));
+const startReal = () => { S.rh = true; S.i = live().findIndex(x=>x.div && x.s===3); save(); render(); scrollTo(0,0); };
+const go = i => { const L0 = live(); if (L0[S.i] && L0[S.i].rh && i > S.i) return startReal(); S.i = Math.max(0, Math.min(L0.length-1, i)); save(); render(); scrollTo(0,0); };
+function bindGuide(){
+  $("next").onclick = () => go(S.i+1); $("back").onclick = () => go(S.i-1);
+  $("uF").onclick = () => { S.unit="F"; save(); render(); }; $("uC").onclick = () => { S.unit="C"; save(); render(); };
+  $("uOz").onclick = () => { S.wunit="oz"; S.wset=1; save(); render(); }; $("uG").onclick = () => { S.wunit="g"; S.wset=1; save(); render(); };
+  $("secs").onclick = e => { const b = e.target.closest("[data-jump]"); if (b) go(+b.dataset.jump); };
+  document.addEventListener("keydown", e => { if (e.target.closest("input,select,textarea")) return; if (e.key==="ArrowRight") go(S.i+1); if (e.key==="ArrowLeft") go(S.i-1); });
+  $("step").addEventListener("change", e => {
+    const t = e.target;
+    if (t.dataset.tick) { S.ticks[t.dataset.tick] = t.checked; save(); }
+    if (t.dataset.actual) { const v = parseFloat(t.value); S.actualWax = isFinite(v) && v>0 ? (S.wunit==="g" ? v/28.35 : v) : null; save(); render(); return; }
+    if (t.dataset.plan==="jarOz") S.actualWax = null;
+    if (t.dataset.plan && t.type!=="range") { const k = t.dataset.plan, v = parseFloat(t.value);
+      P()[k] = t.type==="text" ? t.value.slice(0,30) : (isFinite(v) && v>=0 ? v : P()[k]);
+      P().fragPct = Math.min(P().fragPct, P().maxLoad); save(); render(); }
+  });
+  $("step").addEventListener("input", e => {
+    const t = e.target;
+    if (t.dataset.plan==="fragPct") { P().fragPct = +t.value; save(); $("pctOut").textContent = P().fragPct+"%"; }
+    if (t.dataset.plan==="jarOz" && parseFloat(t.value)>0) { P().jarOz = parseFloat(t.value); save(); $("rWax").textContent = W(waxOz()); }
+  });
+  $("step").addEventListener("click", e => {
+    if (e.target.id==="toHost") { e.preventDefault(); location.hash = "host-setup"; location.reload(); return; }
+    const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+    if (d.wick) P().wick = d.wick;
+    else if (d.wax) { P().wax = d.wax; if (d.wax!=="other") { const {n, ...r} = WAXES[d.wax]; Object.assign(P(), r); } P().fragPct = Math.min(P().fragPct, P().maxLoad); }
+    else if (d.frag!==undefined) P().frag = +d.frag;
+    else if (d.colour) P().colour = d.colour;
+    else if (d.addfrag) { P().frag = 1; P().fragPct = Math.min(P().fragPct || 8, P().maxLoad); }
+    else if (d.addcolour) P().colour = d.addcolour;
+    else if (d.dismiss) S.dismissed[d.dismiss] = true;
+    else if (d.undismiss) delete S.dismissed[d.undismiss];
+    else if (d.gate) S.gates[d.gate] = !S.gates[d.gate];
+    else if (d.tstart) { const id = d.tstart, el = b.closest("[data-timer]"), tm = S.timers[id];
+      if (tm && tm.end) { const left = tm.end - Date.now(); S.timers[id] = left>0 ? {left} : tm; }
+      else { const left = tm ? tm.left : el.dataset.min*60e3; if (left>0) S.timers[id] = {end: Date.now()+left}; } }
+    else if (d.treset) delete S.timers[d.treset];
+    else if (b.id==="real") return startReal();
+    else if (b.id==="pour") S.pouredAt = Date.now();
+    else if (b.id==="unpour") S.pouredAt = null;
+    else if (b.id==="restart") { const u = S.unit, wu = S.wunit, ws = S.wset; S = fresh(); S.unit = u; S.wunit = wu; S.wset = ws; }
+    else return;
+    save(); render();
+  });
+  setInterval(tick, 1000);
+  render();
+}
+
+/* ===== Host setup ===== */
+let H = load("jcg2:host", {...DEF, appUrl: APP_URL, done:{}});
+if (!H.appUrl || /claude\.ai|aeonwei\.github\.io|candle-guide/i.test(H.appUrl)) H.appUrl = APP_URL;
+H.fragPct = Math.max(5, Math.min(H.fragPct, H.maxLoad));
+const saveH = () => store("jcg2:host", H);
+let DL = null;
+const hostLink = () => String(H.appUrl || APP_URL).split("#")[0].trim() + "#" + encode(H);
+function qrCanvas(text, cell){
+  try { const q = qrcode(0, "M"); q.addData(text); q.make(); const n = q.getModuleCount(), m = 4, cv = document.createElement("canvas");
+    cv.width = cv.height = (n + m*2) * cell; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0,0,cv.width,cv.height); g.fillStyle = "#000";
+    for (let r=0;r<n;r++) for (let c=0;c<n;c++) if (q.isDark(r,c)) g.fillRect((c+m)*cell,(r+m)*cell,cell,cell);
+    return cv; } catch(e) { return null; }
+}
+const r1 = x => +x.toFixed(1);
+function hostQty(){
+  const waxPer = H.jarOz*0.8, n = Math.max(1, H.people), spare = Math.max(2, Math.ceil(n*0.1)), candles = n + 1;
+  return {waxPer, n, spare, candles,
+    waxLb: Math.ceil(candles*waxPer*1.15/16*2)/2,
+    fragDef: H.frag ? candles*waxPer*H.fragPct/100*1.15 : 0,
+    fragMax: H.frag ? candles*waxPer*H.maxLoad/100*1.15 : 0,
+    micaTsp: Math.max(.25, Math.ceil(candles*waxPer/8/32*4)/4)};
+}
+function checklist(){
+  const q = hostQty(), wk = H.wick==="w" ? "wooden" : "cotton", wn = H.wax==="other" ? (H.waxName||"your") : WAXES[H.wax].n.toLowerCase();
+  const sup = [
+    ["q-wax", `Wax: ${q.waxLb} lb of ${wn} wax`, `${q.n} people + 1 test candle at about ${r1(q.waxPer)} oz each, plus 15% for spills`],
+    ["q-jar", `Jars: ${q.n + q.spare} × ${H.jarOz} fl oz`, `Includes ${q.spare} spares`],
+    ["q-lid", `Lids: ${q.n + q.spare}`, ""],
+    ["q-wick", `Wicks: ${(q.n + q.spare) * H.wicks} ${wk}`, H.wicks>1 ? `${H.wicks} per jar, plus spares` : "One per jar, plus spares"],
+    H.frag ? ["q-frag", `Fragrance oil: ${r1(q.fragDef)} oz`, `At ${H.fragPct}% plus 15%. If everyone picks the max of ${H.maxLoad}%: ${r1(q.fragMax)} oz`] : null,
+    H.colour==="m" ? ["q-col", `Mica: about ${q.micaTsp} tsp in total`, "A pinch per candle; one small jar is plenty"] : H.colour==="c" ? ["q-col", "Candle dye: one bottle per colour", "1 to 2 drops per candle"] : null
+  ].filter(Boolean);
+  const eq = [
+    ["e-melt","Wax melter or double boilers that hold all the wax",""],
+    ["e-therm",`Thermometers: ${q.n}`,"One each is best; at least one per 2 people"],
+    ["e-pitch",`Mixing and pouring containers: ${q.n}`,"Heat-safe, with a spout"],
+    ["e-scale","Kitchen scales: 2 or 3 to share",""],
+    ["e-stir",`Stirring sticks: ${q.n + q.spare}`,""],
+    H.wick==="c" ? ["e-hold",`Wick holders: ${q.n + q.spare}`,""] : null,
+    ["e-cover","Table covers and paper towels",""],
+    ["e-mitt","Heat-safe gloves or oven mitts",""],
+    ["e-gun","Heat gun or hair dryer","Warms cold jars and smooths tops"],
+    ["e-cups","Small cups and spoons for fragrance and colour",""],
+    ["e-aid","First aid kit and a bowl of cool water for small burns",""]
+  ].filter(Boolean);
+  const day = [
+    ["d-test","Make one test candle with these exact supplies before the event",""],
+    ["d-link","Open the workshop link on your phone and step through it",""],
+    ["d-qr","Print or display the QR code where everyone can scan it",""],
+    ["d-cover","Cover the tables and lay out one kit per person",""],
+    ["d-cool",`Set up a cooling area: flat, draft-free, about 70 to 75°F, where candles can sit for ${hrs(H.setMin)}`,""],
+    ["d-jars","Check the jars are clean, dry and at room temperature",""],
+    ["d-melt",`Start melting about 60 minutes before the start. Heat to ${H.heatF}°F, never higher`,"A full melter can take 45 to 60 minutes"],
+    ["d-hand",`Hand out wax at ${H.addF}°F or a little warmer`,"Participants add colour and fragrance at this temperature"]
+  ];
+  return {sup, eq, day};
+}
+const clHTML = list => list.map(([id,t,sub]) => `<label class="check"><input type="checkbox" data-done="${id}" ${H.done[id]?"checked":""}><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</span></label>`).join("");
+function clText(){
+  const {sup,eq,day} = checklist(), f = l => l.map(([,t,s]) => `[ ] ${t}${s?` (${s})`:""}`).join("\n");
+  return `${H.event || "Candle workshop"}: host checklist\n${H.people} participants\n\nSUPPLIES\n${f(sup)}\n\nEQUIPMENT\n${f(eq)}\n\nON THE DAY\n${f(day)}\n\nWorkshop link: ${hostLink()}\n`;
+}
+function clPrintable(){
+  const {sup,eq,day} = checklist(), f = l => "<ul>" + l.map(([,t,s]) => `<li>&#9744; ${esc(t)}${s?`<br><small>${esc(s)}</small>`:""}</li>`).join("") + "</ul>";
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Host checklist</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px}ul{list-style:none;padding:0}li{margin:8px 0}small{color:#666}h2{margin-top:22px}</style></head><body><h1>${esc(H.event || "Candle workshop")}: host checklist</h1><p>${H.people} participants · ${H.jarOz} fl oz jars · melt to ${H.heatF}°F (max), add colour and fragrance at ${H.addF}°F, pour at ${H.pourF}°F</p><h2>Supplies</h2>${f(sup)}<h2>Equipment</h2>${f(eq)}<h2>On the day</h2>${f(day)}<p style="overflow-wrap:anywhere"><small>Workshop link: ${esc(hostLink())}</small></p></body></html>`;
+}
+function renderHost(){
+  document.body.classList.add("host"); $("bar").hidden = true; $("pic").hidden = true; $("secs").hidden = true; $("units").hidden = true;
+  $("brand").innerHTML = `Workshop setup<small>For hosts</small>`;
+  const hin = (k, label, type="number", extra="") => `<label class="f">${label}<input data-h="${k}" type="${type}" value="${esc(H[k])}" ${extra}></label>`;
+  const hopt = (k, v, t) => `<button class="opt" data-hset="${k}" data-v="${v}" aria-pressed="${String(H[k])===String(v)}"><b>${t}</b></button>`;
+  $("step").innerHTML = `<p style="margin-top:16px"><a href="#" id="toGuide">← Back to start</a></p>
+  <h1>Set up a workshop link</h1>
+  <p>Fill in what you're providing. People who open your link or scan your QR code get these settings, with jar, wick and wax locked; they can still change scent strength and colour. Each link is a snapshot: if you change anything, share the new link.</p>
+  <div class="hgrid"><div>
+   <h2>Event</h2><div class="grid2">${hin("event","Event name (optional)","text",'maxlength="40"')}${hin("people","Participants","number",'min="1" max="200"')}</div>
+   <h2>Starting units</h2><p class="muted">What participants see first. They can still switch at the top of the guide.</p>
+   <div class="opts">${hopt("tunit","F","Fahrenheit (°F)")}${hopt("tunit","C","Celsius (°C)")}</div>
+   <div class="opts">${hopt("wunit","oz","Ounces (oz)")}${hopt("wunit","g","Grams (g)")}</div>
+   <h2>Jar and wick</h2><div class="grid2">${hin("jarOz","Jar size (fl oz)","number",'min="2" max="32"')}${hin("wicks","Wicks per jar","number",'min="1" max="4"')}</div>
+   <div class="opts">${hopt("wick","w","Wooden wick")}${hopt("wick","c","Cotton wick")}</div>
+   <h2>Wax</h2><div class="opts">${Object.entries(WAXES).map(([k,v])=>hopt("wax",k,v.n)).join("")}</div>
+   ${H.wax==="other" ? hin("waxName","Wax name","text",'maxlength="30"') : ""}
+   <div class="grid2">${hin("heatF","Melt, never above (°F)")}${hin("addF","Add colour and fragrance at (°F)")}${hin("pourF","Pour at (°F)")}${hin("maxLoad","Max fragrance load (%)","number",'step="0.5"')}${hin("cureMin","Cure at least (days)")}${hin("cureBest","Best scent after (days)")}${hin("setMin","Let set before moving (minutes)","number",'min="10" max="600"')}</div>
+   <h2>Fragrance default</h2><div class="opts">${hopt("frag",1,"Fragrance on")}${hopt("frag",0,"Fragrance off")}</div>
+   ${H.frag ? `<div class="grid2">${hin("fragPct","Default strength (%)","number",'step="0.5" min="5"')}</div>` : ""}
+   <p class="muted">Participants can still switch fragrance on or off and change the strength up to the max load.</p>
+   <h2>Colour default</h2><div class="opts">${hopt("colour","m","Mica")}${hopt("colour","c","Candle dye")}${hopt("colour","n","None")}</div>
+   <h2>What you provide</h2><p class="muted">These get a "Provided" tag in the participants' supplies and tools lists.</p>
+   ${ITEMS.map(([id,n]) => `<label class="check"><input type="checkbox" data-prov="${id}" ${H.provided.split(".").includes(id)?"checked":""}><span>${n}</span></label>`).join("")}
+   <h2>Guide link</h2>${hin("appUrl","This guide's share link","url")}<p class="muted">Leave this as it is. It opens in any phone browser, even with the Claude app installed. Your settings are added to the end of it.</p>
+  </div><div id="out"></div></div>`;
+  renderOut();
+}
+function renderOut(){
+  const link = hostLink(), q = hostQty(), {sup,eq,day} = checklist(), cv = qrCanvas(link, 6), src = cv ? cv.toDataURL("image/png") : "";
+  $("out").innerHTML = `<div class="panel">
+   <h2 style="margin-top:0">Your workshop link</h2>
+   <table class="sum"><tbody>
+    <tr><td>Event</td><td>${esc(H.event||"Untitled")} · ${q.n} people</td></tr>
+    <tr><td>Starting units</td><td>${H.tunit==="C"?"°C":"°F"} · ${H.wunit==="g"?"g":"oz"}</td></tr>
+    <tr><td>Jar and wick</td><td>${H.jarOz} fl oz · ${H.wicks} × ${H.wick==="w"?"wooden":"cotton"}</td></tr>
+    <tr><td>Wax</td><td>${esc(H.wax==="other"?(H.waxName||"Other"):WAXES[H.wax].n)}, ${r1(q.waxPer)} oz each</td></tr>
+    <tr><td>Melt / add / pour</td><td>${H.heatF} / ${H.addF} / ${H.pourF}°F</td></tr>
+    <tr><td>Fragrance</td><td>${H.frag ? `On at ${H.fragPct}% (max ${H.maxLoad}%)` : "Off"}</td></tr>
+    <tr><td>Colour</td><td>${colourLabel(H.colour)}</td></tr>
+    <tr><td>Cure</td><td>${H.cureMin} to ${H.cureBest} days</td></tr>
+    <tr><td>Let set</td><td>${hrs(H.setMin)}</td></tr>
+   </tbody></table>
+   <div class="qr">${src ? `<img src="${src}" alt="QR code for the workshop link">` : `<p class="muted">The QR code couldn't be drawn here.</p>`}
+    <div><div class="row"><button class="btn main" id="copyLink">Copy link</button><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Open link</a></div>
+    <div class="row" ${DL?"":"hidden"}><button class="btn" id="dlQR">Download QR code</button></div>
+    <p class="muted">${DL ? "" : "Long-press or right-click the QR code to save it."}</p></div></div>
+   <div class="link">${esc(link)}</div>
+   <p class="muted">Workshop code: <b style="font-family:'IBM Plex Mono',monospace">${esc(encode(H))}</b>. If the QR code opens the start page, guests can paste this code there.</p>
+  </div>
+  <div class="panel" style="margin-top:16px">
+   <h2 style="margin-top:0">Host prep checklist</h2>
+   <p class="muted">For ${q.n} people plus one test candle. Ticks save on this device.</p>
+   <h3>Supplies</h3>${clHTML(sup)}<h3>Equipment</h3>${clHTML(eq)}<h3>On the day</h3>${clHTML(day)}
+   <div class="row"><button class="btn" id="copyCL">Copy checklist</button>${DL ? `<button class="btn" id="dlCL">Download printable checklist</button>` : ""}</div>
+  </div>`;
+}
+function bindHost(){
+  renderHost();
+  const s = $("step");
+  s.addEventListener("input", e => { const t = e.target, k = t.dataset.h; if (!k) return;
+    if (t.type==="number") { const v = parseFloat(t.value); if (!isFinite(v) || v<0) return; H[k] = v; } else H[k] = t.value;
+    H.fragPct = Math.max(5, Math.min(H.fragPct, H.maxLoad)); saveH(); renderOut(); });
+  s.addEventListener("change", e => { const t = e.target;
+    if (t.dataset.prov) { const set = new Set(H.provided.split(".").filter(Boolean)); t.checked ? set.add(t.dataset.prov) : set.delete(t.dataset.prov);
+      H.provided = ITEMS.map(x=>x[0]).filter(x=>set.has(x)).join("."); saveH(); renderOut(); }
+    if (t.dataset.done) { H.done[t.dataset.done] = t.checked; saveH(); }
+    if (["people","jarOz","wicks","setMin"].includes(t.dataset.h)) { H[t.dataset.h] = Math.max(1, Math.round(H[t.dataset.h])); t.value = H[t.dataset.h]; saveH(); renderOut(); } });
+  s.addEventListener("click", async e => {
+    if (e.target.id==="toGuide") { e.preventDefault(); location.hash = ""; location.reload(); return; }
+    const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+    if (d.hset) { H[d.hset] = d.hset==="frag" ? +d.v : d.v;
+      if (d.hset==="wax" && d.v!=="other") { const {n, ...r} = WAXES[d.v]; Object.assign(H, r); }
+      H.fragPct = Math.max(5, Math.min(H.fragPct, H.maxLoad)); saveH(); renderHost(); return; }
+    if (b.id==="copyLink" || b.id==="copyCL") { try { await navigator.clipboard.writeText(b.id==="copyLink" ? hostLink() : clText()); toast("Copied"); } catch(err) { toast("Copy didn't work here. Select the text instead."); } return; }
+    if ((b.id==="dlQR" || b.id==="dlCL") && DL) {
+      try { if (b.id==="dlQR") { const cv = qrCanvas(hostLink(), 16); const blob = await new Promise(r => cv.toBlob(r, "image/png")); await DL.save({filename:"candle-workshop-qr.png", data: blob}); }
+        else await DL.save({filename:"candle-workshop-checklist.html", data: clPrintable()});
+        toast("Saved"); } catch(err) { if (!err || err.code!=="declined") toast("Couldn't save here."); } }
+  });
+}
+
+function renderChoose(){
+  document.body.classList.add("choose"); $("bar").hidden = true; $("secs").hidden = true; $("units").hidden = true;
+  $("brand").innerHTML = `Jar candle guide<small>Start here</small>`;
+  $("pic").innerHTML = jarSVG("cure"); $("pic").dataset.b = "m";
+  $("step").innerHTML = `<div class="kicker"><span>Welcome</span></div><h1>How are you making candles today?</h1>
+  <div class="ways">
+   <button class="way" data-go="host-setup"><b>I'm hosting a workshop</b><span>Set up the jar, wick, wax and temperatures once. You'll get a link and QR code to share with your group, plus a prep checklist.</span></button>
+   <button class="way" data-go="self"><b>I'm making a candle on my own</b><span>A step-by-step guide for your own supplies, from melting the wax to curing.</span></button>
+  </div>
+  <h2>Joining a workshop?</h2><p class="muted">Scan your host's QR code. If it opens this page instead, paste the workshop link or code here.</p>
+  <div class="row"><input id="code" class="codein" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Workshop link or code" aria-label="Workshop link or code"><button class="btn main" id="join">Join</button></div><p class="muted" id="codeErr" hidden>That code didn't work. Check it with your host.</p>`;
+  const join = () => { const v = $("code").value.trim(), h = (v.includes("#") ? v.split("#").pop() : v).replace(/\s+/g,"");
+    if (decode("#"+h)) { location.hash = h; location.reload(); } else $("codeErr").hidden = false; };
+  $("join").onclick = join; $("code").addEventListener("keydown", e => { if (e.key==="Enter") join(); });
+  $("step").addEventListener("click", e => { const b = e.target.closest("button[data-go]"); if (b) { location.hash = b.dataset.go; location.reload(); } });
+}
+
+/* ===== Start ===== */
+if (view==="host") bindHost(); else if (view==="choose") renderChoose(); else bindGuide();
+window.addEventListener("hashchange", () => location.reload());
+/* Outside claude.ai there is no downloads helper, so fall back to a normal browser download. */
+const plainDL = { save: async ({filename, data}) => { const blob = data instanceof Blob ? data : new Blob([data], {type: /\.html$/.test(filename) ? "text/html" : "application/octet-stream"}); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); } };
+(async () => { try { if (window.claude && window.claude.use) DL = await window.claude.use("downloads"); } catch(e) {} if (!DL && !window.claude) DL = plainDL; if (DL && view==="host") renderOut(); })();
+}
+</script>
+</body>
+</html>
